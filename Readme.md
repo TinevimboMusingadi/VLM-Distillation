@@ -2,13 +2,13 @@
 
 **Teach small 2B models to see like giants.**
 
-This repository contains a pipeline to "clone" the object detection capabilities of large proprietary models (Gemini 1.5 Pro) into efficient, local models (Qwen2.5-VL-3B) for custom datasets.
+This repository contains a pipeline to "clone" the object detection capabilities of large proprietary models (Gemini 2.5 Pro) into efficient, local models (Qwen2.5-VL-3B) for custom datasets.
 
 ## Features
 
 - **Auto-Labeler:** Python script to query Gemini for bounding boxes (0-1000 norm) and convert to YOLO/JSON.
-- **Data Formatter:** Automatically cleans and preps data for VLM fine-tuning.
-- **Training Recipe:** LoRA fine-tuning config for Qwen2.5-VL (planned).
+- **Data Formatter:** Converts YOLO labels to PaliGemma JSONL or LLaVA JSON for training.
+- **Training Notebooks:** PaliGemma (TPU/GPU) and Qwen2.5-VL (GPU) LoRA fine-tuning on Colab.
 
 ## Workflow
 
@@ -48,6 +48,29 @@ python -m src.auto_labeler
 5. Run all cells.
 
 Execution runs on Colab's cloud (free GPU/TPU available).
+
+### Training (Student Phase)
+
+After running the auto-labeler, train a Student model on the labeled data:
+
+**PaliGemma (TPU or GPU):**
+
+1. Open `notebooks/train_paligemma_colab.ipynb`.
+2. In Colab: Runtime > Change runtime type > TPU or GPU.
+3. Add `KAGGLE_USERNAME` and `KAGGLE_KEY` to Colab Secrets.
+4. Run all cells. Data is converted to PaliGemma JSONL; use with [big_vision](https://github.com/google-research/big_vision) or [Roboflow PaliGemma notebook](https://colab.research.google.com/github/roboflow-ai/notebooks/blob/main/notebooks/how-to-finetune-paligemma-on-detection-dataset.ipynb).
+
+**Qwen2.5-VL (GPU):**
+
+1. Open `notebooks/train_qwen_vl_colab.ipynb`.
+2. In Colab: Runtime > Change runtime type > GPU (T4 or A100).
+3. Run all cells. LoRA fine-tunes Qwen2.5-VL-3B on your detection data.
+
+**Training dependencies:**
+
+```bash
+pip install -r requirements-train.txt
+```
 
 ## Configuration
 
