@@ -1,6 +1,10 @@
+.gitignore
 context.txt
 .cursor/
 .env
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+formatted/
+output/
+big_vision_repo/
