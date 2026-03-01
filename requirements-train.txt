@@ -1,0 +1,22 @@
+# Training dependencies (for Student phase notebooks)
+# Install: pip install -r requirements-train.txt
+
+# PaliGemma (TPU/GPU, JAX)
+jax[cpu]>=0.4.25
+# For GPU: pip install jax[cuda12]
+# For TPU: use Colab TPU runtime
+
+flax>=0.7.0
+einops>=0.7.0
+ml_collections
+overrides
+sentencepiece
+kagglehub
+
+# Qwen2.5-VL (GPU, PyTorch)
+torch>=2.0.0
+transformers>=4.45.0
+peft>=0.10.0
+accelerate>=0.30.0
+qwen-vl-utils
+datasets
