@@ -19,7 +19,7 @@ def configure(api_key: str) -> None:
 def get_detections(
     image: Image.Image | str | Path,
     classes: list[str],
-    model_name: str = "gemini-1.5-pro",
+    model_name: str = "gemini-3-flash",
 ) -> list[dict]:
     """Sends image to Gemini and returns bounding box detections.
 
